@@ -464,8 +464,8 @@ with tab3:
         pitch.draw(ax=ax)
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
 
         scaled_x = received.endX * pitch_length / 100
         scaled_y = received.endY * pitch_width / 100
@@ -553,8 +553,8 @@ with tab3:
         pitch.draw(ax=ax)
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
 
         # Scale coordinates
         scaled_x = dribbles.x * pitch_length / 100
@@ -682,8 +682,8 @@ with tab3:
         pitch.draw(ax=ax)
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
 
         # Scale coordinates
         for df in [progressive_passes, key_passes, assists]:
@@ -762,8 +762,8 @@ with tab3:
         ax.set_facecolor("white")
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
 
         # --- Plot arrows for on-target shots ---
         for _, row in shots.iterrows():
@@ -881,8 +881,8 @@ with tab3:
         pitch.draw(ax=ax)
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
         
         # Create heatmap
         heatmap_data = np.zeros((5, 5))
@@ -993,8 +993,8 @@ with tab3:
         #        marker='x', color='#FCE700', s=200, alpha=1, linewidth=2.5)
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
 
         # --- Titles ---
         ax.text(2, pitch_width + 25, "TACKLES  MAP", color='black', size=25,
@@ -1052,8 +1052,8 @@ with tab3:
                 marker='x', color='#FCE700', s=350, alpha=1, linewidth=5)
 
         # Watermark (replaces logo)
-        ax.text(1.0, 1.02, "@SaidMeaza", transform=ax.transAxes, ha='right', va='bottom',
-                color='black', size=16, weight='bold', family='monospace')
+        ax.text(0.0, -0.015, "Kirolos Magdy", transform=ax.transAxes, ha='left', va='top',
+                color='black', size=14, weight='bold', family='monospace')
 
         # --- Titles ---
         ax.text(2, pitch_width + 25, "RECOVERIES & INTERCEPTIONS MAP", color='black', size=22,
