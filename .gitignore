@@ -7,7 +7,6 @@ __pycache__/
 *.bak
 run_daily.py
 compress.py
-docs/
 _run_*
 delete task.txt
 🌍_World_Cup_U17.py
