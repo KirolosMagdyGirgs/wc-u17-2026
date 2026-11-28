@@ -43,8 +43,14 @@ st.markdown("<h1 font-size:50px;'>🏆 World Cup U17 Player Analytics</h1>", uns
 # Tabs
 tab1, tab2, tab3 = st.tabs(["Player Total Stats", "Player p90 Stats","Player Maps"])
 
+# "Data as of" date (Egypt time)
+from datetime import datetime
+from zoneinfo import ZoneInfo
+DATA_AS_OF = datetime.now(ZoneInfo("Africa/Cairo")).strftime("%d %b %Y")
+
 # ------------------------- TAB 1 -------------------------
 with tab1:
+    st.caption(f"* Data as of {DATA_AS_OF}")
     st.subheader("📊 Player Total Stats")
 
     # =========================================
@@ -103,10 +109,13 @@ with tab1:
         set(pos for sub in full_df['Position Group'].dropna().str.split(', ')
             for pos in sub)
     )
-    pos = st.selectbox("Select Position Group", position_groups, key="position3")
+    pos = st.selectbox("Select Position Group", ["All"] + position_groups, index=0, key="position3")
 
-    # 👉 This subset is used for RANKING (league + position group)
-    league_pos_df = full_df[full_df['Position Group'].str.contains(pos, na=False)].copy()
+    # 👉 This subset is used for RANKING (league + position group). "All" = every player
+    if pos == "All":
+        league_pos_df = full_df.copy()
+    else:
+        league_pos_df = full_df[full_df['Position Group'].str.contains(pos, na=False)].copy()
 
     # ==============================
     # RANKS (computed once on league_pos_df)
@@ -229,6 +238,7 @@ with tab1:
 #--------------------------TAB 2 -------------------------
  
 with tab2:
+    st.caption(f"* Data as of {DATA_AS_OF}")
     st.subheader("⏱️ Player p90 Stats")
 
     # Load data once
@@ -255,10 +265,13 @@ with tab2:
         set(pos for sub in df['Position Group'].dropna().str.split(', ')
             for pos in sub)
     )
-    pos = st.selectbox("Select Position Group", position_groups, key="position5")
+    pos = st.selectbox("Select Position Group", ["All"] + position_groups, index=0, key="position5")
 
-    # 👉 This subset is used for RANKING (league + position group)
-    league_pos_df = df[df['Position Group'].str.contains(pos, na=False)].copy()
+    # 👉 This subset is used for RANKING (league + position group). "All" = every player
+    if pos == "All":
+        league_pos_df = df.copy()
+    else:
+        league_pos_df = df[df['Position Group'].str.contains(pos, na=False)].copy()
 
     # p90 stats available for selection
     selected_stats = st.multiselect(
@@ -384,6 +397,7 @@ with tab2:
     - **Other Goals**: Goals not scored with foot or head.""") 
 # ------------------------- TAB 3 -------------------------
 with tab3:
+    st.caption(f"* Data as of {DATA_AS_OF}")
     st.subheader("🗺️ Player Maps")
     league = "World Cup U17"
 

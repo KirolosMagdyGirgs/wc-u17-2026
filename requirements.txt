@@ -8,3 +8,5 @@ pillow
 openpyxl
 mplsoccer
 highlight_text
+tzdata
+jinja2
