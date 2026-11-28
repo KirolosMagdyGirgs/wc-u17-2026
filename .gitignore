@@ -1,0 +1,7 @@
+*.ipynb
+*.csv
+World Cup U17.xlsx
+logs/
+.ipynb_checkpoints/
+__pycache__/
+*.bak

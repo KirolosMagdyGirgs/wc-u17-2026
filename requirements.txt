@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+pillow
+openpyxl
+mplsoccer
+highlight_text
