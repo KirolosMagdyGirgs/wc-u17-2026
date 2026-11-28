@@ -824,9 +824,6 @@ with tab3:
             ha="left", va="center", color="black", fontsize=20, family="monospace"
         )
 
-        # --- Direction label ---
-        ax.text(25, 45, '----------➤ Attacking Direction', va='center', ha='left',
-                fontsize=15, color='black', family='monospace')
 
         # --- Custom legend ---
         legend_elements = [
