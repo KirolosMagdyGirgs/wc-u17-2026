@@ -43,10 +43,21 @@ st.markdown("<h1 font-size:50px;'>🏆 World Cup U17 Player Analytics</h1>", uns
 # Tabs
 tab1, tab2, tab3 = st.tabs(["Player Total Stats", "Player p90 Stats","Player Maps"])
 
-# "Data as of" date (Egypt time)
+# "Data as of" = when the data was last updated (Egypt time)
 from datetime import datetime
 from zoneinfo import ZoneInfo
-DATA_AS_OF = datetime.now(ZoneInfo("Africa/Cairo")).strftime("%d %b %Y")
+
+@st.cache_data
+def get_data_as_of():
+    tz = ZoneInfo("Africa/Cairo")
+    try:
+        last = pd.read_excel("Player Season Stats - World Cup U17.xlsx", usecols=["Last Updated"])["Last Updated"]
+        ts = pd.to_datetime(last, errors="coerce", utc=True).max()
+        return ts.tz_convert(tz).strftime("%d %b %Y")
+    except Exception:
+        return datetime.now(tz).strftime("%d %b %Y")
+
+DATA_AS_OF = get_data_as_of()
 
 # ------------------------- TAB 1 -------------------------
 with tab1:
