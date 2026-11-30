@@ -47,8 +47,22 @@ tab1, tab2, tab3 = st.tabs(["Player Total Stats", "Player p90 Stats","Player Map
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-@st.cache_data
-def get_data_as_of():
+import os
+
+def file_stamp(*names):
+    """Changes whenever one of the data files changes, so cached data refreshes after a daily update."""
+    base = os.path.dirname(os.path.abspath(__file__))
+    out = []
+    for n in names:
+        p = os.path.join(base, n)
+        out.append(os.path.getmtime(p) if os.path.exists(p) else 0)
+    return tuple(out)
+
+STATS_FILE = "Player Season Stats - World Cup U17.xlsx"
+EVENT_FILES = ("World Cup U17.csv.gz", "World Cup U17.csv", "World Cup U17.xlsx")
+
+@st.cache_data(ttl=3600)
+def get_data_as_of(stamp):
     tz = ZoneInfo("Africa/Cairo")
     try:
         last = pd.read_excel("Player Season Stats - World Cup U17.xlsx", usecols=["Last Updated"])["Last Updated"]
@@ -57,7 +71,7 @@ def get_data_as_of():
     except Exception:
         return datetime.now(tz).strftime("%d %b %Y")
 
-DATA_AS_OF = get_data_as_of()
+DATA_AS_OF = get_data_as_of(file_stamp(STATS_FILE))
 
 # ------------------------- TAB 1 -------------------------
 with tab1:
@@ -412,8 +426,8 @@ with tab3:
     st.subheader("🗺️ Player Maps")
     league = "World Cup U17"
 
-    @st.cache_data
-    def load_data_maps():
+    @st.cache_data(ttl=3600)
+    def load_data_maps(stamp):
         import os
         base = os.path.dirname(os.path.abspath(__file__))
         df = None
@@ -437,7 +451,7 @@ with tab3:
 
         return df
     
-    df = load_data_maps()
+    df = load_data_maps(file_stamp(*EVENT_FILES))
 
     # Team filter based on loaded data
     teams = sorted(df['teamName'].dropna().unique())
